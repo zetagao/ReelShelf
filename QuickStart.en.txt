@@ -1,4 +1,4 @@
-ReelShelf 3.2.0  |  A local video library for Mac
+ReelShelf 3.2.1  |  A local video library for Mac
 
 Install and upgrade
   This build is for Apple silicon on macOS 13 or later. Quit any older

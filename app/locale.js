@@ -98,6 +98,7 @@ const tr = (() => {
     智能文件夹: 'Smart Folders',
     标签: 'Tags',
     查找文件夹和分组: 'Find folders & groups',
+    文件夹和分组: 'Folders & groups',
     本地资料库: 'Local Library',
     收起素材导航: 'Hide sidebar',
     显示更多结果: 'Show more',
@@ -162,7 +163,6 @@ const tr = (() => {
     组合筛选: 'Filter clips',
     筛选: 'Filters',
     '展开检查器  ⌘I': 'Show inspector  ⌘I',
-    '已选 ': 'Selected · ',
     ' 项': ' items',
     全选: 'Select all',
     播放: 'Play',
@@ -249,7 +249,7 @@ const tr = (() => {
     视频容量: 'Video size',
     视频数量: 'Clip count',
     总时长: 'Total duration',
-    文件夹分布: 'Folders by size',
+    文件夹分布: 'Folder breakdown',
     子目录容量也会计入上级目录: 'Parent folders include subfolder sizes',
     包含子目录: 'Include subfolders',
     视频数: 'Clips',
@@ -409,6 +409,7 @@ const tr = (() => {
     '文件已发生变化。重新加载后可继续播放。': 'File changed. Reload to continue playback.',
     单独添加: 'Individual Files',
     最近添加: 'Recently Added',
+    近期: 'Recent',
     播放历史: 'History',
     继续观看: 'Continue Watching',
     我的收藏: 'Favorites',
@@ -652,7 +653,7 @@ const tr = (() => {
     正在核对文件内容: 'Comparing file contents',
     '生成播放代理 · ': 'Creating proxy · ',
     正在处理文件: 'Processing files',
-    'ReelShelf 3.2.0 · 所有数据保存在本机': 'ReelShelf 3.2.0 · All data stays on this Mac',
+    所有数据保存在本机: 'All data stays on this Mac',
     暂停: 'Pause',
     '已暂停 · ': 'Paused · ',
     继续: 'Resume',
@@ -1022,6 +1023,7 @@ const tr = (() => {
   }
   text.count = (n, key) =>
     locale === 'en' && n === 1 && Object.hasOwn(singular, key) ? singular[key] : text(key)
+  text.selection = (n) => (locale === 'en' ? n + ' selected' : '已选 ' + n + ' 项')
   let locale = 'zh-CN'
   function text(key) {
     return locale === 'en' && Object.hasOwn(en, key) ? en[key] : key

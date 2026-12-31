@@ -2,7 +2,7 @@
 
 **记得镜头，不记得文件名？** ReelShelf 把散落在 Mac、U 盘和移动硬盘里的视频放进同一个搜索框。找到那条素材，定位到需要的一帧，再把入选镜头拖进剪辑软件。原片留在原来的目录里。
 
-[**下载 Apple 芯片版**](https://github.com/zetagao/ReelShelf/releases/download/v3.2.0/ReelShelf-3.2.0-arm64.zip) · [版本说明和校验文件](https://github.com/zetagao/ReelShelf/releases/tag/v3.2.0) · [English](README.md)
+[**下载 Apple 芯片版**](https://github.com/zetagao/ReelShelf/releases/download/v3.2.1/ReelShelf-3.2.1-arm64.zip) · [版本说明和校验文件](https://github.com/zetagao/ReelShelf/releases/tag/v3.2.1) · [English](README.md)
 
 [![观看 36 秒 ReelShelf 实机宣传片](media/reelshelf.jpg)](https://github.com/zetagao/ReelShelf/releases/download/v3.2.0/ReelShelf-3.2.0.mp4)
 
@@ -34,7 +34,7 @@
 
 ## 安装与语言切换
 
-1. 本次发布支持 **Apple 芯片、macOS 13 或更高版本**。下载 ZIP 后，可用 `shasum -a 256 ReelShelf-3.2.0-arm64.zip` 与[发布校验值](https://github.com/zetagao/ReelShelf/releases/download/v3.2.0/ReelShelf-3.2.0-arm64.zip.sha256)比对。
+1. 本次发布支持 **Apple 芯片、macOS 13 或更高版本**。下载 ZIP 后，可用 `shasum -a 256 ReelShelf-3.2.1-arm64.zip` 与[发布校验值](https://github.com/zetagao/ReelShelf/releases/download/v3.2.1/ReelShelf-3.2.1-arm64.zip.sha256)比对。
 2. 解压并拖入「应用程序」。当前构建使用临时签名，未经 Apple 公证，首次打开可能被系统拦截。请先核对来源，也可以使用源码在本机构建。升级前请退出旧版并备份资料库索引。
 3. 拖入文件夹，或在「USB 与外接盘」点击扫描。按 **⌘,** 在设置侧栏底部切换「简体中文」与「English」，也可从 **ReelShelf → Language / 语言** 进入。
 

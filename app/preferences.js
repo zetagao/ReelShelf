@@ -270,6 +270,7 @@ function pane() {
   )
 }
 function progress() {
+  if (!data) return
   const t = task.task
   const label =
     t === 'vision'
@@ -282,7 +283,7 @@ function progress() {
             ? tr('生成播放代理 · ') + (task.percent || 0) + '%'
             : t
               ? tr('正在处理文件')
-              : lastMessage || tr('ReelShelf 3.2.0 · 所有数据保存在本机')
+              : lastMessage || 'ReelShelf ' + data.version + ' · ' + tr('所有数据保存在本机')
   const work = $('work')
   const controls = ['vision', 'scan'].includes(t)
   // Do not replace a button between mousedown and mouseup as progress events arrive.

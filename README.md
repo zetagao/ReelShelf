@@ -2,7 +2,7 @@
 
 **Find the take you remember.** Browse footage across folders and external drives, jump to a frame, and bring a shortlist into your edit. ReelShelf indexes clips where they live. Your footage stays on your Mac or attached storage.
 
-[**Download for Apple silicon**](https://github.com/zetagao/ReelShelf/releases/download/v3.2.0/ReelShelf-3.2.0-arm64.zip) · [Release notes and checksums](https://github.com/zetagao/ReelShelf/releases/tag/v3.2.0) · [简体中文](README.zh-CN.md)
+[**Download for Apple silicon**](https://github.com/zetagao/ReelShelf/releases/download/v3.2.1/ReelShelf-3.2.1-arm64.zip) · [Release notes and checksums](https://github.com/zetagao/ReelShelf/releases/tag/v3.2.1) · [简体中文](README.zh-CN.md)
 
 [![Watch the 36-second ReelShelf film](media/reelshelf.jpg)](https://github.com/zetagao/ReelShelf/releases/download/v3.2.0/ReelShelf-3.2.0.mp4)
 
@@ -34,7 +34,7 @@ Compare complete file hashes for identical copies. Use visual matching for alter
 
 ## Install
 
-1. Download the ZIP for **Apple silicon, macOS 13 or later**. Compare the output of `shasum -a 256 ReelShelf-3.2.0-arm64.zip` with the [published checksum](https://github.com/zetagao/ReelShelf/releases/download/v3.2.0/ReelShelf-3.2.0-arm64.zip.sha256).
+1. Download the ZIP for **Apple silicon, macOS 13 or later**. Compare the output of `shasum -a 256 ReelShelf-3.2.1-arm64.zip` with the [published checksum](https://github.com/zetagao/ReelShelf/releases/download/v3.2.1/ReelShelf-3.2.1-arm64.zip.sha256).
 2. Unzip and drag ReelShelf to Applications. The build is ad-hoc signed and has not been notarized by Apple. macOS may block first launch. Verify the source before opening. You can also build locally.
 3. Drop a folder into the library. For an attached drive, use **External Drives → Scan**. For language, press **⌘,** and choose **English** or **简体中文** in the sidebar. You can also use **ReelShelf → Language / 语言**.
 

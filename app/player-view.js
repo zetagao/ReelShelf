@@ -51,11 +51,12 @@ function playlistHeading(list) {
 }
 function playlistRow(x) {
   const selected = playerId === x.id
+  const time = duration(x.meta?.duration)
   const status =
     x.offline || x.meta?.invalid ? 'unavailable' : x.fav ? 'saved' : selected ? 'current' : ''
   return `<button draggable="true" class="qrow${selected ? ' on' : ''}" aria-current="${selected}" aria-haspopup="menu" data-act="play" data-key="${esc(x.id)}" title="${esc(x.path)}">
     <span class="qpreview">${thumb(x)}
-      <span class="qstrip ${status}">${selected ? icon('Play', 10) : x.fav ? icon('Heart', 10) : '<i></i>'}${duration(x.meta?.duration)}${selected && x.fav ? icon('Heart', 9) : ''}</span>
+      <span class="qstrip ${status}${time.length > 5 ? ' hours' : ''}">${selected ? icon('Play', 10) : x.fav ? icon('Heart', 10) : '<i></i>'}${time}${selected && x.fav ? icon('Heart', 9) : ''}</span>
     </span>
     <span class="qtext"><b>${esc(x.name)}</b><small><span>${esc(x.ext)}</span><span>${date(x.mtime)}</span></small></span></button>`
 }

@@ -1182,6 +1182,7 @@ const api = {
       }
     }
     return {
+      version: app.getVersion(),
       roots,
       excluded: db.excluded,
       disks,

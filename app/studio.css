@@ -1,10 +1,18 @@
+#side .paneHead:has(.qActions) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
 #side .paneHead .qActions {
-  position: absolute;
-  right: 7px;
-  top: 29px;
+  grid-area: 2 / 2;
+  margin-right: 7px;
   display: flex;
   align-items: center;
   gap: 4px;
+}
+#side .paneHead > [role='switch'] {
+  grid-area: 2 / 1;
+  justify-self: start;
+  padding-right: 0;
 }
 .qActions small {
   font-size: 10px;
@@ -37,6 +45,7 @@
   right: 31px;
 }
 #side .paneHead > .queueReturn {
+  grid-column: 1 / -1;
   position: static;
   align-self: stretch;
   justify-content: start;
@@ -52,10 +61,13 @@
   background: var(--selected);
 }
 #side .paneHead:has(.qActions) .paneTitle {
+  grid-column: 1 / -1;
+  margin-right: 60px;
+}
+#side .paneTitle small {
+  display: inline-block;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: calc(100% - 69px);
+  margin-left: 0;
 }
 #side .qrow.on {
   background: var(--selected);
@@ -75,12 +87,28 @@
 }
 #queue .qstrip svg + svg {
   margin-left: auto;
-  margin-right: 4px;
+  margin-right: 2px;
+}
+#queue .qstrip.hours {
+  gap: 1px;
+  padding-left: 2px;
+  font-size: 9.5px;
+}
+@container (max-width: 212px) {
+  #queue .qstrip.hours svg + svg {
+    display: none;
+  }
+}
+@container (max-width: 185px) {
+  #queue .qstrip {
+    padding-left: 2px;
+    gap: 1px;
+  }
 }
 #queue .qtext {
   min-height: 0;
 }
-@container (max-width:184px) {
+@container (max-width:194px) {
   .qActions small {
     display: none;
   }

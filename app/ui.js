@@ -420,6 +420,7 @@ function workspaceCaption() {
       : filtered.length + tr.count(filtered.length, ' 条')) +
     '</small>'
 }
+const shortScopes = tr.group({ recent: '近期', resume: '继续播放' })
 const row = (act, key, i, n, count = '', on = false) =>
   '<button class="navrow ' +
   (on ? 'on' : '') +
@@ -431,9 +432,14 @@ const row = (act, key, i, n, count = '', on = false) =>
   esc(n) +
   '">' +
   icon(i) +
-  '<span>' +
-  esc(n) +
-  '</span><small>' +
+  (act === 'scope' && tr.language() === 'en' && shortScopes[key]
+    ? '<span class="fullLabel">' +
+      esc(n) +
+      '</span><span class="shortLabel">' +
+      shortScopes[key] +
+      '</span>'
+    : '<span>' + esc(n) + '</span>') +
+  '<small>' +
   count +
   '</small></button>'
 function group(key, name, body, extra = '') {
@@ -607,7 +613,7 @@ function sidebar(follow = false) {
         ('<input id="folderQuery" type="search" spellcheck="false" aria-label="' +
           tr('查找文件夹和分组') +
           '" placeholder="' +
-          tr('查找文件夹和分组') +
+          tr('文件夹和分组') +
           '" value="') +
         esc(folderQuery) +
         '"></label>'
@@ -952,9 +958,8 @@ function bulk() {
   if (!$('bulk').hidden)
     $('bulk').innerHTML =
       '<b>' +
-      tr('已选 ') +
-      chosen.size +
-      (tr.count(chosen.size, ' 项') + '</b>') +
+      tr.selection(chosen.size) +
+      '</b>' +
       button('selectAll', 'ListChecks', tr('全选')) +
       sep +
       textBtn('playSelected', 'Play', tr('播放')) +

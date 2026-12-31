@@ -471,13 +471,15 @@ aside {
 #side .gtitle [data-act='fold'] {
   flex: 1;
   justify-content: start;
+  padding-right: 0;
 }
 #side .gtitle .spacer {
-  flex: 0;
+  display: none;
 }
 #side .gtitle .emptyGroupName {
   flex: 1;
-  padding-left: 24px;
+  padding-left: 26px;
+  white-space: nowrap;
   font-size: 11px;
   font-weight: 600;
   color: var(--dim);
@@ -486,12 +488,45 @@ aside {
 #side .group:has(.emptyGroupName) {
   padding: 4px 0;
 }
-#side .dir .navrow {
+#side .navrow {
   padding-right: 12px;
+}
+#side .dir .navrow {
   gap: 6px;
+}
+#side .shortLabel {
+  display: none;
+}
+@container (max-width: 215px) {
+  #side .fullLabel {
+    display: none;
+  }
+  #side .shortLabel {
+    display: block;
+  }
+  #side .navrow[data-act='scope'] {
+    gap: 6px;
+    padding-left: 12px;
+  }
+}
+@container (max-width: 190px) {
+  #side .gtitle {
+    padding-inline: 4px;
+  }
+  #side .gtitle :is(button, .emptyGroupName) {
+    letter-spacing: normal;
+  }
+  #side .gtitle button:not([data-act='fold']) {
+    padding-inline: 3px;
+  }
+  #side .navrow[data-act='scope'] {
+    font-size: 11.5px;
+    gap: 4px;
+  }
 }
 #side .dir .navrow small {
   flex: none;
+  min-width: 0;
 }
 #side .dir .navrow svg {
   color: #b6c4cd;
