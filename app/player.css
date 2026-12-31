@@ -1,0 +1,447 @@
+body[data-mode='player'] :is(.brand, #tabs, #workspaceTitle, header > .spacer, footer) {
+  display: none;
+}
+body[data-mode='player'] #playerHeading {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+#playerHeading [popovertarget] {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 50%;
+}
+.clipPath {
+  padding: 8px;
+  user-select: text;
+  overflow-wrap: anywhere;
+  color: #bbb;
+}
+.proxyTag {
+  color: #b4d0e4;
+  margin-right: 8px;
+}
+body[data-mode='player']:not(.full) footer.busy {
+  display: flex;
+  position: absolute;
+  height: 26px;
+  top: 39px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+}
+body[data-mode='player'] footer.busy .spacer,
+body[data-mode='player'] footer.busy .spacer ~ * {
+  display: none;
+}
+body[data-mode='player']:not(.full) #status.busy {
+  font-size: 0;
+  gap: 3px;
+  padding: 0;
+}
+body[data-mode='player'] #status.busy span {
+  font-size: 11px;
+}
+body[data-mode='player'] #status.busy button.warning {
+  display: none;
+}
+
+.paneHead [role='switch'] {
+  font-size: 11px;
+  font-weight: 400;
+  gap: 7px;
+}
+.paneHead [role='switch'] span {
+  display: inline-flex;
+  align-items: center;
+  width: 22px;
+  height: 12px;
+  border-radius: 9px;
+  border: 1px solid #676767;
+  background: #121212;
+  padding: 0 1px;
+}
+.paneHead [role='switch'] span::before {
+  content: '';
+  background: #e4e4e4;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.paneHead [aria-checked='true'] span {
+  background: #357594;
+  border-color: #76b4d1;
+  justify-content: flex-end;
+}
+#queue {
+  position: relative;
+}
+#side .qrow {
+  width: 100%;
+  height: 64px;
+  display: grid;
+  grid-template-columns: min(36%, 76px) minmax(0, 1fr);
+  border: 0;
+  border-bottom: 2px solid var(--panel);
+  border-radius: 0;
+  padding: 1px 7px 1px 2px;
+  gap: 7px;
+  text-align: left;
+  font-size: 11.5px;
+  background: #252525;
+  color: #ebebeb;
+  box-shadow: none;
+}
+#side .qrow:hover {
+  background: #333;
+}
+#side .qrow.on {
+  background: #3a3a3a;
+  box-shadow: inset -2px 0 #79b4d6;
+}
+.qrow .qpreview {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr 13px;
+  gap: 2px;
+}
+.qrow .thumb {
+  border-radius: 1px;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: #101010;
+}
+.qrow .thumb img {
+  object-fit: contain;
+}
+.qrow .thumb em,
+.qrow time,
+.nowPlaying :is(time, em) {
+  display: none;
+}
+.qrow .qstrip {
+  border-radius: 1px;
+  background: #adadad;
+  color: #151515;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.qrow .qstrip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #676767;
+}
+.qrow .qstrip.current {
+  background: #a8d2e3;
+}
+.qrow .qstrip.current i {
+  background: #285975;
+}
+.qrow .qstrip.saved {
+  background: #b7dfab;
+}
+.qrow .qstrip.saved svg {
+  color: #244027;
+  fill: currentColor;
+}
+.qrow .qstrip.unavailable {
+  background: #ddba95;
+}
+.qtext {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0 1px;
+}
+.qrow .qtext b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+#queue .qtext small {
+  font-size: 10px;
+  color: #b4b4b4;
+  display: flex;
+  gap: 3px;
+  justify-content: space-between;
+}
+#queue .qtext small span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Ruler and player transport */
+#screen.canPan {
+  cursor: grab;
+}
+#screen.panning {
+  cursor: grabbing;
+}
+#deck {
+  background: #1c1c1c;
+  border-top: 1px solid #000;
+  padding: 0 5px;
+  flex: none;
+}
+#timeline {
+  position: relative;
+  height: 23px;
+  margin: 0 17px;
+  cursor: col-resize;
+  touch-action: none;
+  background: linear-gradient(180deg, #191919, #101010);
+}
+#track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #464646;
+}
+#progress,
+#buffer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #848484;
+}
+#progress {
+  background: #dedede;
+}
+#ruler {
+  position: absolute;
+  inset: 0 0 2px;
+  overflow: hidden;
+}
+#ruler i {
+  position: absolute;
+  bottom: 0;
+  border-left: 1px solid #505050;
+  height: 5px;
+}
+#ruler i.major {
+  height: 20px;
+  padding: 0 0 0 3px;
+  font:
+    10px/12px -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #c6c6c6;
+  border-color: #666;
+}
+#needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #fff;
+  pointer-events: none;
+  box-shadow: 0 0 3px #000;
+}
+#needle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 7px;
+  height: 8px;
+  clip-path: polygon(0 0, 100% 0, 100% 53%, 50% 100%, 0 53%);
+  background: #efefef;
+}
+#scrub {
+  position: absolute;
+  transform: translateX(-50%);
+  top: -25px;
+  font: 11px/19px var(--mono);
+  white-space: nowrap;
+  padding: 0 6px;
+  color: white;
+  background: #171717;
+  box-shadow: 0 0 0 1px #444;
+  border-radius: 3px;
+  pointer-events: none;
+}
+#deck .transport {
+  height: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+.transport > div,
+.audioControl,
+.magnify {
+  display: flex;
+  align-items: center;
+}
+#deck .transport button:where(:not(.playerMenu button, .frameReadout)) {
+  min-height: 26px;
+  padding: 0 5px;
+  gap: 4px;
+}
+#deck .transport button svg {
+  width: 15px;
+  height: 15px;
+}
+.audioControl {
+  position: relative;
+}
+.level {
+  display: none;
+  position: absolute;
+  padding: 6px 4px 6px 10px;
+  left: 100%;
+  top: 0;
+  height: 26px;
+  background: var(--hover);
+  border-radius: 0 2px 2px 0;
+  z-index: 2;
+}
+#volume {
+  width: 85px;
+  accent-color: #ddd;
+}
+.audioControl:is(:hover, :focus-within) .level {
+  display: flex;
+  align-items: center;
+}
+.audioControl:is(:hover, :focus-within) > button {
+  background: var(--hover);
+}
+#deck .clockTime {
+  font-size: 11px;
+  min-width: 83px;
+}
+.clockTime span:not(:first-child) {
+  color: #a6a6a6;
+}
+.magnify {
+  margin-left: auto;
+  margin-right: min(23%, calc(50% - 98px));
+  gap: 1px;
+}
+.controls {
+  position: relative;
+  gap: 1px;
+}
+.controls button:not([data-act='loop']) svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+#deck .controls .toggle {
+  border-radius: 50%;
+  height: 28px;
+  width: 28px;
+  background: #0d0d0d;
+  color: white;
+}
+#deck .controls .toggle:hover {
+  background: #454545;
+}
+#deck .controls .toggle svg:has(path:only-child) {
+  margin-left: 1px;
+}
+.controls [data-act='loop'] {
+  position: absolute;
+  left: calc(100% + 12px);
+}
+.deckEnd {
+  padding-left: clamp(36px, 7cqw, 115px);
+  justify-content: flex-end;
+  gap: 4px;
+}
+#speed {
+  background: transparent;
+  font-size: 11px;
+  border-color: transparent;
+  field-sizing: content;
+  flex: none;
+  width: auto;
+  min-width: 46px;
+  height: 24px;
+  padding-left: 4px;
+}
+#speed:hover {
+  background: #393939;
+}
+#deck [popovertarget='playMenu'] {
+  margin: 0 auto;
+}
+#deck [popovertarget='playMenu'] svg:last-child {
+  display: none;
+}
+#deck .transport .frameReadout {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 0;
+  font-size: 10px;
+  line-height: 12px;
+  padding: 0 1px;
+}
+#deck .frameReadout span:last-child {
+  color: #afafaf;
+}
+#deck .transport > .deckEnd > button[data-act='full'] {
+  padding: 0 3px;
+}
+@container (max-width:940px) {
+  .magnify {
+    margin-right: 6%;
+  }
+  #deck [popovertarget='playMenu'] {
+    margin-left: 3%;
+  }
+}
+@container (max-width:760px) {
+  .magnify {
+    margin-right: 4px;
+  }
+  #deck .transport button:where(:not(.playerMenu button, .frameReadout)) {
+    padding: 0 3px;
+  }
+  #deck .transport button svg {
+    width: 14px;
+    height: 14px;
+  }
+  .deckEnd {
+    padding-left: 30px;
+    gap: 1px;
+  }
+  .controls [data-act='loop'] {
+    left: calc(100% + 3px);
+  }
+  #deck [popovertarget='playMenu'] {
+    margin-left: 0;
+  }
+  #deck .clockTime {
+    font-size: 10px;
+    min-width: 0;
+  }
+}
+@container (max-width:680px) {
+  .magnify [data-act='pan'] {
+    display: none;
+  }
+  .controls {
+    gap: 0;
+  }
+  .deckEnd #speed {
+    padding: 0;
+  }
+  #deck .transport .deckEnd .frameReadout {
+    font-size: 9px;
+  }
+}

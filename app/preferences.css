@@ -1,0 +1,233 @@
+body.preferences {
+  display: grid;
+  grid-template-columns: 169px minmax(0, 1fr);
+  height: 100vh;
+  background: #252525;
+  color: #ddd;
+  font-size: 12px;
+}
+#sections {
+  display: block;
+  min-width: 0;
+  overflow: auto;
+  background: #191919;
+  border-right: 1px solid #111;
+  padding: 18px 0;
+}
+#sections small {
+  display: block;
+  margin: 4px 16px 18px;
+  font-size: 12px;
+  color: #a2a2a2;
+}
+#sections button {
+  display: flex;
+  width: 100%;
+  border-radius: 0;
+  justify-content: flex-start;
+  gap: 10px;
+  height: 35px;
+  padding: 0 16px;
+}
+#sections button.on {
+  box-shadow: inset 2px 0 var(--blue);
+  background: var(--selected);
+  color: #eaf7ff;
+}
+#settingsBody {
+  display: grid;
+  grid-template-rows: 55px minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+#settingsTitle,
+#work,
+.prefsRow,
+.prefsButtons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#settingsTitle {
+  border-bottom: 1px solid #141414;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 15px;
+}
+#panel {
+  overflow: auto;
+  padding: 16px 20px;
+}
+#panel p,
+#work {
+  color: #bbb;
+  line-height: 1.65;
+}
+#panel p {
+  margin: 0 0 13px;
+}
+#panel h3 {
+  font-size: 12px;
+  margin: 18px 0 7px;
+  color: #e5e5e5;
+}
+.prefsRow {
+  padding: 10px 0;
+  border-bottom: 1px solid #393939;
+}
+.prefsRow > div:first-child {
+  flex: 1;
+  min-width: 124px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.prefsRow small {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+  color: #aaa;
+  line-height: 1.6;
+}
+.prefsRow details {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #aaa;
+  line-height: 1.8;
+}
+.prefsRow summary {
+  cursor: pointer;
+}
+.preferences button {
+  font-size: 12px;
+  padding: 0 8px;
+  min-height: 26px;
+}
+#panel button,
+.prefsButtons button,
+#work button {
+  background: #303030;
+  border: 1px solid #4b4b4b;
+}
+#panel button.primary {
+  background: #185f8b;
+  border-color: #3086b4;
+  color: white;
+}
+#panel button:hover,
+#work button:hover {
+  background: #3c5365;
+}
+.preferences button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#work {
+  padding: 10px 18px;
+  min-height: 45px;
+  border-top: 1px solid #141414;
+  background: #1d1d1d;
+  overflow-wrap: anywhere;
+}
+#work > span {
+  flex: 1;
+}
+#panel progress {
+  display: block;
+  accent-color: #63acdb;
+  width: 100%;
+  margin: 2px 0 1px;
+  appearance: none;
+  height: 5px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+#panel progress::-webkit-progress-bar {
+  background: #444;
+}
+#panel progress::-webkit-progress-value {
+  background: var(--blue);
+}
+#panel .lowDisk {
+  color: #efb87b;
+}
+#panel .lowDisk + progress::-webkit-progress-value {
+  background: #dba05b;
+}
+#panel .subnote {
+  margin-top: 15px;
+  color: #aaa;
+}
+#panel .cacheHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 12px;
+  color: #bbb;
+}
+.cacheHeader strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 500;
+  margin-top: 4px;
+  color: var(--text);
+}
+#work {
+  position: relative;
+}
+#work progress {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 5px;
+  width: 100%;
+  accent-color: var(--blue);
+}
+.prefsEmpty {
+  text-align: center;
+  padding: 60px 12px;
+}
+.prefsEmpty strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+#panel .prefsRow small:empty {
+  display: none;
+}
+#panel select {
+  margin: 8px 0;
+}
+#work.error {
+  color: #ffa99a;
+}
+#sections {
+  display: flex;
+  flex-direction: column;
+}
+#sections button {
+  flex-shrink: 0;
+}
+.languagePicker {
+  margin-top: auto;
+  display: grid;
+  padding: 22px 15px 0;
+  gap: 7px;
+  color: #bbb;
+  font-size: 11px;
+}
+.languagePicker select {
+  width: 100%;
+  height: 28px;
+  border: 1px solid #454545;
+  background: #262626;
+  color: var(--text);
+  font-size: 12px;
+  padding-left: 7px;
+  border-radius: 4px;
+}
+.languagePicker select:focus-visible {
+  outline: 1px solid var(--blue);
+}

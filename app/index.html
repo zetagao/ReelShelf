@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; media-src reel:; script-src 'self'; style-src 'self' 'unsafe-inline';"
+    />
+    <title>ReelShelf</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="player.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div id="playerHeading"></div>
+      <div class="brand"><img src="mark.svg" alt="" />ReelShelf</div>
+      <nav id="tabs" aria-label="工作区"></nav>
+      <div class="spacer"></div>
+      <div id="workspaceTitle"></div>
+      <div id="global"></div>
+    </header>
+    <div id="bar" class="bar">
+      <div id="barStart"></div>
+      <label class="search"
+        ><i data-i="Search"></i
+        ><input id="q" placeholder="搜索名称、路径、标签" spellcheck="false" /><kbd>⌘ F</kbd
+        ><button hidden type="button" aria-label="清空搜索" id="clearSearch" data-act="clearSearch">
+          <i data-i="CircleX"></i></button
+      ></label>
+      <div id="barEnd"></div>
+    </div>
+    <main>
+      <aside id="side" aria-label="导航与播放列表"></aside>
+      <section id="center">
+        <div
+          id="inspectorHandle"
+          class="splitter"
+          role="separator"
+          aria-orientation="vertical"
+          aria-controls="inspector"
+          aria-label="调整检查器宽度"
+          tabindex="0"
+          title="拖动调整宽度 · 双击还原"
+        ></div>
+        <div
+          id="sideHandle"
+          class="splitter"
+          role="separator"
+          aria-orientation="vertical"
+          aria-controls="side"
+          aria-label="调整左侧栏宽度"
+          tabindex="0"
+          title="拖动调整宽度 · 双击还原"
+        ></div>
+        <div id="filter"></div>
+        <div id="bulk"></div>
+        <div id="content"></div>
+        <div id="stage" hidden>
+          <div id="screen">
+            <video id="movie" playsinline></video>
+            <div id="error" role="alert" hidden></div>
+            <div id="hud" hidden></div>
+          </div>
+          <div id="deck"></div>
+        </div>
+      </section>
+      <aside id="inspector" aria-label="检查器"></aside>
+    </main>
+    <footer id="status"></footer>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="locale.js"></script>
+    <script src="icons.js"></script>
+    <script src="query.js"></script>
+    <script src="similarity.js"></script>
+    <script src="playtime.js"></script>
+    <script src="workspace.js"></script>
+    <script src="ui.js"></script>
+    <script src="player-view.js"></script>
+    <script src="player.js"></script>
+    <script src="analysis.js"></script>
+    <script src="panels.js"></script>
+    <script src="shelf.js"></script>
+    <script src="studio.js"></script>
+    <script src="events.js"></script>
+  </body>
+</html>

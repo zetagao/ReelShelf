@@ -1,0 +1,62 @@
+ReelShelf 3.2.0  |  A local video library for Mac
+
+Install and upgrade
+  This build is for Apple silicon on macOS 13 or later. Quit any older
+  version, unzip, then drag ReelShelf.app to Applications. This build is
+  signed locally and has not been notarized by Apple. macOS may block
+  first launch. Check the release source and SHA-256 before opening.
+  If you trust the build, follow the options in System Settings > Privacy
+  & Security or build the app locally. Do not disable system protections.
+
+  Back up ~/Library/Application Support/ReelShelf/ before upgrading.
+  Existing indexes are read in place. Back up your actual videos separately.
+
+Choose your language
+  Press Command-comma and choose English or 简体中文 at the bottom of the
+  settings sidebar. The ReelShelf menu also has Language / 语言.
+  The choice is saved on this Mac. File names and user tags are unchanged.
+
+Build your library
+  Drag a folder from Finder or press Command-O to index it and its subfolders.
+  Use Command-Shift-O to open individual videos in order. Scanning indexes
+  originals in place. Connect an external drive and use Scan in the sidebar.
+  To limit indexing to a folder on a drive, choose Add Folder instead.
+  Offline drives keep their entries and tags. If a drive changes name, use
+  Settings > Drives & Devices > Relink and verify the selected location.
+
+Find and organize footage
+  Hover over a thumbnail for silent playback. Move across it to scrub.
+  Search names, paths, tags and codecs with Command-F. Narrow by filters or
+  save a smart folder. Use Command-click or Shift-click for selections.
+  Drag a filename to a collection. Drag a thumbnail out to Finder or an
+  editor. The receiving app controls copying or moving. Right-click for
+  Show in Finder, version groups, tags, collections and playlists.
+
+  Visual Search is optional. Choose folders in Settings > Visual Search.
+  On-device analysis samples up to four frames per clip and reads visible
+  text in two. Brief events can be missed. Check matches before using them.
+  No media needs to be uploaded.
+
+Playback
+  Double-click a clip. Space toggles playback. J, K and L reverse, pause
+  and play forward. Left and right arrow keys step by frame. Up and down
+  move through the queue. G jumps to a time, F toggles full screen and H
+  switches to clean playback. Use the player menu for the audio waveform.
+  Filmstrip samples 4, 8 or 12 frames. Click one to play from there.
+  Frame steps on variable-rate footage and proxies are approximate.
+  Codec support depends on the runtime and macOS. For unsupported media,
+  try native playback or a local proxy, which uses additional disk space.
+
+  Use Command-F to filter the playlist, even in full screen. Use the target
+  icon to find the current clip. Save all clips or just the matches.
+  Review the changes before updating a saved playlist.
+
+File safety
+  Duplicate detection compares complete files or samples similar frames.
+  Similarity ignores audio. Verify the versions you want to keep.
+  Scanning and grouping leave source files in place. Rename, Move and Move
+  to Trash change real files. Check the paths in the confirmation.
+  File History can undo eligible moves and renames. Use Finder to put back
+  trashed files. Removing an indexed location clears its entries and tags.
+  Index backups contain file paths, metadata and viewing history. Keep
+  them private and restore only from trusted sources.

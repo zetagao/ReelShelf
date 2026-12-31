@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="tile" d="M388 100H636C731 100 778 100 829 128C862 146 878 162 896 195C924 246 924 293 924 388V636C924 731 924 778 896 829C878 862 862 878 829 896C778 924 731 924 636 924H388C293 924 246 924 195 896C162 878 146 862 128 829C100 778 100 731 100 636V388C100 293 100 246 128 195C146 162 162 146 195 128C246 100 293 100 388 100Z"/>
+    <linearGradient id="graphite" x1=".36" y1="0" x2=".65" y2="1">
+      <stop stop-color="#3b3e46"/>
+      <stop offset=".52" stop-color="#202126"/>
+      <stop offset="1" stop-color="#0e0e11"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".1" cy=".05" r=".86">
+      <stop stop-color="#a8e7ff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#88cdff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".14" y2="1">
+      <stop stop-color="#bcdfff" stop-opacity=".55"/>
+      <stop offset=".38" stop-color="#85c0fc" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#6678c0" stop-opacity=".24"/>
+    </linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <use xlink:href="#tile" transform="translate(0 14)" fill="#010516" opacity=".32" filter="url(#shadow)"/>
+  <use xlink:href="#tile" fill="url(#graphite)" stroke="#080c16" stroke-width="5"/>
+  <use xlink:href="#tile" fill="url(#light)" stroke="url(#rim)" stroke-width="5"/>
+  <image xlink:href="../app/mark.svg" x="202" y="200" width="621" height="621"/>
+</svg>

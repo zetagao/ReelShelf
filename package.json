@@ -1,0 +1,32 @@
+{
+  "name": "reelshelf",
+  "productName": "ReelShelf",
+  "description": "Local video browser and player for macOS",
+  "version": "3.2.0",
+  "private": true,
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test --test-isolation=none test/*.test.cjs",
+    "smoke": "electron . --smoke",
+    "smoke:mac": "electron . --smoke --mac-native",
+    "v3": "electron . --smoke --v3",
+    "upgrade": "electron test/upgrade.cjs --smoke --upgrade",
+    "mac": "node tools/package.mjs",
+    "format": "prettier --write app test tools/*.mjs tools/*.cjs",
+    "journey": "electron . --smoke --journey --stress",
+    "ux": "electron . --smoke --journey --ux",
+    "demo": "electron . --smoke --journey --demo",
+    "locale": "electron . --smoke --journey --locale"
+  },
+  "dependencies": {
+    "mediainfo.js": "0.3.9",
+    "plist": "3.1.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.3",
+    "lucide": "1.97.0",
+    "prettier": "3.6.2"
+  }
+}

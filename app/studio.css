@@ -1,0 +1,382 @@
+#side .paneHead .qActions {
+  position: absolute;
+  right: 7px;
+  top: 29px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.qActions small {
+  font-size: 10px;
+  color: #a4a4a4;
+  font-variant-numeric: tabular-nums;
+}
+.qActions [popovertarget] {
+  width: 23px;
+}
+.qActions [popovertarget] svg:last-child {
+  display: none;
+}
+#queueMenu {
+  position-area: bottom span-left;
+  justify-self: end;
+  min-width: 166px;
+  position-try-fallbacks: flip-inline;
+}
+#queueMenu button {
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 27px;
+  font-size: 12px;
+  padding: 0 9px;
+}
+#side {
+  container-type: inline-size;
+}
+#side .paneHead > [data-act='locate']:not(.queueReturn) {
+  right: 31px;
+}
+#side .paneHead > .queueReturn {
+  position: static;
+  align-self: stretch;
+  justify-content: start;
+  padding-inline: var(--nav-inset);
+  color: var(--accent);
+  font-size: 11px;
+  background: #233743;
+  margin: 4px 0 -4px;
+  min-height: 28px;
+  border-radius: 0;
+}
+#side .paneHead > .queueReturn:hover {
+  background: var(--selected);
+}
+#side .paneHead:has(.qActions) .paneTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 69px);
+}
+#side .qrow.on {
+  background: var(--selected);
+  box-shadow: inset -3px 0 var(--blue);
+}
+#side .qrow.on .qtext small {
+  color: #d8edfc;
+}
+#queue .qstrip {
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+#queue .qstrip svg {
+  fill: currentColor;
+  color: inherit;
+}
+#queue .qstrip svg + svg {
+  margin-left: auto;
+  margin-right: 4px;
+}
+#queue .qtext {
+  min-height: 0;
+}
+@container (max-width:184px) {
+  .qActions small {
+    display: none;
+  }
+}
+#side .qtext b {
+  font-size: 11.5px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 15px;
+  -webkit-line-clamp: 3;
+  max-height: 45px;
+}
+#queue .qtext small {
+  font-size: 10px;
+  color: #bcbcbc;
+}
+#side .qrow.on .qtext b {
+  color: #f3f9ff;
+}
+#side .qrow .thumb em {
+  display: block;
+  bottom: 0;
+  height: 2px;
+}
+#side .qrow .offline {
+  display: block;
+  top: 2px;
+  bottom: auto;
+  font-size: 9px;
+  padding: 1px 3px;
+}
+.compactQueue #side .qrow {
+  height: 42px;
+  grid-template-columns: 54px minmax(0, 1fr);
+}
+.compactQueue #side .qpreview {
+  grid-template-rows: 32px;
+  align-content: center;
+}
+.compactQueue #side .qstrip,
+.compactQueue #side .qtext small {
+  display: none;
+}
+.compactQueue #side .qtext {
+  justify-content: center;
+}
+.compactQueue #side .qtext b {
+  -webkit-line-clamp: 2;
+  max-height: 30px;
+}
+#side .navrow.shelfRow {
+  height: 30px;
+  gap: 7px;
+  padding-left: 17px;
+}
+#side .navrow.shelfRow.nested {
+  padding-left: 32px;
+}
+.shelfRow .thumb {
+  width: 30px;
+  flex: none;
+  height: 18px;
+}
+.shelfRow .thumb :is(time, span, em, svg) {
+  display: none;
+}
+.shelfRow .thumb img {
+  object-fit: cover;
+}
+#side .dropOver,
+#content .dropOver {
+  outline: 2px solid #74bfea;
+  outline-offset: -2px;
+  background: var(--selected);
+}
+#side .qrow.dropOver,
+#content article.dropOver {
+  outline: none;
+  box-shadow: inset 0 2px #86cfff;
+}
+#side .afterDrop,
+#content article.afterDrop {
+  box-shadow: inset 0 -2px #86cfff;
+}
+#side .thumb[draggable],
+article .thumb[draggable] {
+  cursor: grab;
+}
+#side .qrow .thumb[draggable] {
+  cursor: pointer;
+}
+#framePeek {
+  position: absolute;
+  top: -126px;
+  transform: translateX(-50%);
+  background: #121212;
+  border: 1px solid #575757;
+  width: 160px;
+  height: 94px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+  box-shadow: 0 2px 10px #0007;
+}
+#waveform {
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+  height: 20px;
+  opacity: 0.82;
+  pointer-events: none;
+}
+#waveState {
+  position: absolute;
+  inset: auto 0 3px;
+  pointer-events: none;
+  text-align: center;
+  font-size: 11px;
+  line-height: 18px;
+  color: #b5bec5;
+}
+#timeline:has(:is(#waveform, #waveState):not([hidden])) {
+  height: 43px;
+}
+#timeline:has(:is(#waveform, #waveState):not([hidden])) #ruler {
+  bottom: 22px;
+}
+body.focusMode[data-mode='player'] :is(#side, #inspector, .splitter, #bar, footer) {
+  display: none !important;
+}
+body.focusMode[data-mode='player'] #stage {
+  position: relative;
+}
+body.focusMode[data-mode='player'] #deck {
+  position: absolute;
+  inset: auto 0 0;
+  transition: opacity 0.19s;
+  background: #151515eb;
+}
+body.focusMode.quiet #deck {
+  opacity: 0;
+  pointer-events: none;
+}
+body.focusMode.quiet #screen {
+  cursor: none;
+}
+#inspector .foldDetail {
+  justify-content: flex-start;
+  gap: 5px;
+  font-weight: 500;
+  width: 100%;
+  padding: 0;
+  min-height: 20px;
+}
+#inspector .foldDetail svg {
+  width: 12px;
+  height: 12px;
+}
+#inspector .collapsed > :not(h3) {
+  display: none;
+}
+#inspector .collapsed .foldDetail svg {
+  transform: rotate(-90deg);
+}
+#inspector .extraTools {
+  margin-top: 9px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#inspector .extraTools button {
+  min-height: 24px;
+  background: #262626;
+  border: 1px solid #444;
+  font-size: 11px;
+  padding: 0 6px;
+}
+#inspector .extraTools svg {
+  width: 13px;
+}
+.machineTags small {
+  background: #284657;
+  color: #bfe4fa;
+  padding: 3px 6px;
+  border-radius: 2px;
+}
+.machineTags p {
+  overflow-wrap: anywhere;
+  max-height: 72px;
+  overflow: auto;
+  color: #aaa;
+  user-select: text;
+}
+#modal .pickShelf {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 7px;
+  overflow: hidden;
+}
+#modal .versionCandidate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 12px 0;
+  border-bottom: 1px solid #424242;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.versionCandidate div {
+  grid-column: 1/3;
+  color: #aaa;
+  line-height: 1.7;
+}
+#modal:has(#stripFrames) {
+  width: min(880px, 91vw);
+}
+#modal:has(#stripFrames) #modalTitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stripOptions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+#stripFrames {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#stripFrames > div {
+  background: #161616;
+  border: 1px solid #393939;
+}
+#stripFrames > p {
+  grid-column: 1/-1;
+  text-align: center;
+  padding-block: 42px;
+  background: var(--panel);
+}
+#stripFrames > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 7px;
+}
+#stripFrames button[data-act='stripPlay'] {
+  padding: 0;
+  display: block;
+  width: 100%;
+}
+#stripFrames img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #0a0a0a;
+}
+#stripFrames > div:hover {
+  border-color: var(--accent);
+}
+#modal #sceneText,
+#modal #shelfName,
+#modal #shelfParent {
+  width: 100%;
+  margin: 6px 0 10px;
+}
+body.drag[data-mode='player']:after {
+  content: '松开以追加到播放列表';
+}
+#bar [data-act='visualQuery'].lit {
+  color: var(--accent);
+}
+
+article .stackBadge {
+  position: absolute;
+  top: 6px;
+  left: 52px;
+  background: #1a1a1ad9;
+  border: 1px solid #98cdf499;
+  color: #e0f3ff;
+  font-size: 10px;
+  padding: 0 5px;
+  min-height: 19px;
+  gap: 3px;
+  z-index: 2;
+}
+.stackBadge svg {
+  width: 12px;
+}
+:lang(en) body.drag:after {
+  content: 'Drop to open videos or add folders';
+}
+:lang(en) body.drag[data-mode='player']:after {
+  content: 'Drop to append to the playlist';
+}
+html:lang(en) #inspector dl {
+  grid-template-columns: minmax(75px, 42%) minmax(0, 1fr);
+}
